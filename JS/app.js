@@ -4,7 +4,7 @@ const app = Vue.createApp({
     //Reactive data properties
     data(){
         return{
-            gaming : "Zelda Breath of the Wild"
+            console : "PS14"
         };
     }
 });

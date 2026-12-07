@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset = "utf-8">
+    <title>Game Web Project</title>
+    <!--Link via CDN-->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <!--Link css-->
+    <link rel="stylesheet" href="CSS/styles.css">
+</head>
+
+<body>
+    <div class="wrapper">
+        <header>
+            <h1>Game Web Project</h1>
+            <h2>yay</h2>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="index.html">home</a></li>
+            <li><a href="Console.html">Console</a></li>
+            <li><a href="Game.html">Game</a></li>
+            <li><a href="Contact.html">Contact</a></li>
+        </ul>
+    </nav>
+    <main id="app" class="main-content">
+            
+        <h1>{{ console }}</h1>
+    <section class="card"> 
+        <div>
+            <img :src="../img/PS14.jpg" alt="console" class="img-centre">
+        </div>
+        <p> {{ p1Content }}</p>
+        <p> {{ description }}</p>
+
+        <p>
+            {{ product }} {{ description }}.
+            To learn more, visit
+            <a :href="url" target ="_blank" rel="noopener noreferrer">here</a>
+        </p>
+            <div class="product-status">
+        
+            </div>
+    </section>
+</main>
+    <aside>
+        <dt>
+            yay
+        </dt>
+        <dd>
+            lol
+        </dd>
+        <dt>
+            yo
+        </dt>
+        <dd>
+            hi
+        </dd>
+        <dt>
+            hey
+        </dt>
+        <dd>
+            sup
+        </dd>
+    </aside>
+    <script src="../JS/app.js"></script>
+
+</body>
