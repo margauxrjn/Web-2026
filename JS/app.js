@@ -1,11 +1,11 @@
-const {createApp} = VTTCue;
 
-createApp({
+
+const app = Vue.createApp({
     //Reactive data properties
     data(){
         return{
-            games: "Zelda Breath of the Wild"
-        }
+            gaming : "Zelda Breath of the Wild"
+        };
     }
 });
 
