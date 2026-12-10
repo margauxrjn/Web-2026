@@ -4,17 +4,20 @@ document.getElementById("footer").innerText = "Théo Lithnouvong, Margaux Reijne
 
 const app = Vue.createApp({
     //Reactive data properties
-    data(){
-        return{
-            product : "Play-Station 14",
-            description :"The future of gaming",
-            image : "../img/PS14.jpg",
-            troll : "../HTML/troll.html",
+    data() {
+        return {
+            product: "Play-Station 14",
+            description: "The future of gaming",
+
+            brand: "Sooni",
+
+            image: "../img/PS14.jpg",
+            troll: "../HTML/troll.html",
             trollPicture: "../img/christmasElf.jpg",
 
             inStock: true,
 
-            inventory: 16, 
+            inventory: 16,
 
             onSale: true,
 
@@ -25,22 +28,47 @@ const app = Vue.createApp({
             options: [
                 {
                     id: 1,
-                    game: 'GTA IX'
+                    game: 'GTA IX', image: '../img/gta9.jpg', quandity: 10, color: 'Black'
                 },
                 {
                     id: 2,
-                    game: 'Red Dead Redemption 4'
+                    game: 'Red Dead Redemption 4', image: '../img/rdr4.jpg', quandity: 5, color: 'White'
                 },
                 {
                     id: 3,
-                    game: "Rocket League - Plane Edition"
+                    game: "Rocket League - Plane Edition", image: '../img/rocketLeague.jpg', quandity: 3, color: 'Red'
                 }
             ],
+            cart: 0,
 
+            styles: {
+                color: 'black',
+                backgroundColor: 'lightyellow',
+                fontStyle: 'italic',
+            },
             //For the controller color list
             colors: ['Black', 'White', 'Red', 'Grey']
 
         };
+    }, // end of data()
+
+    methods: {
+        addToCart() {
+            this.cart += 1;
+        },
+        updateImage(image) {
+            this.image = image;
+        },
+        removeFromCart() {
+            if (this.cart > 0) {
+                this.cart -= 1;
+            }
+        }
+    },//end methods 
+    computed: {
+        title() {
+            return this.brand + ' ' + this.product;
+        }
     }
 });
 

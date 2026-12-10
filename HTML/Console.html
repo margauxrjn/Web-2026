@@ -4,8 +4,6 @@
 <head>
     <meta charset="utf-8">
     <title>Game Web Project</title>
-    <!--Link via CDN-->
-    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
     <!--Link css-->
     <link rel="stylesheet" href="../CSS/styles.css">
 </head>
@@ -15,113 +13,115 @@
         <header>
             <h1>Game Web Project</h1>
             <h2>yay</h2>
-    </div>
-    <nav class="nav-bar">
-        <ul class="nav-list">
-            <li><a href="index.html">home</a></li>
-            <li><a href="Console.html">Console</a></li>
-            <li><a href="Game.html">Game</a></li>
-            <li><a href="Contact.html">Contact</a></li>
-        </ul>
-    </nav>
+        </header>
+        <nav class="nav-bar">
+            <ul class="nav-list">
+                <li><a href="index.html">home</a></li>
+                <li><a href="Console.html">Console</a></li>
+                <li><a href="Game.html">Game</a></li>
+                <li><a href="Contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <main id="app" class="main-content">
 
+            <h1>{{ brand + ' ' + product }}</h1>
+            <h2>{{ title }}</h2>
+            <section class="card">
+                <div>
+                    <img :src="image" alt="Console" class="img-centre" :class="{ 'out-of-stock-img': !inStock }">
+                </div>
+                <p> {{ p1Content }}</p>
+                <p> {{ description }}</p>
 
-
-    <main id="app" class="main-content">
-
-        <h1>{{product}}</h1>
-
-        <section class="card">
-            <div>
-                <img :src="image" alt="Console" class="img-centre">
-            </div>
-            <p> {{ p1Content }}</p>
-            <p> {{ description }}</p>
-
-            <p>
-                {{ product }} {{ description }}.
-                To learn more, visit
-                <a :href="troll" target="_blank" rel="noopener noreferrer">here</a>
-            </p>
-            <div class="product-status">
-
-            </div>
-
-
-            <div class = "product-status">
-
-                <!--Display "In Stock" if inStock = true, "Out of stock" if = false (else)-->
                 <p>
-                    Item Status:
-                    <span v-if="inStock">In Stock</span>
-                    <span v-else>Out of stock</span>
+                    {{ product }} {{ description }}.
+                    To learn more, visit
+                    <a :href="troll" target="_blank" rel="noopener noreferrer">here</a>
                 </p>
 
-                <!--If the item is in stock, we display a message => it will
+                <div class="product-status">
+
+                    <!--Display "In Stock" if inStock = true, "Out of stock" if = false (else)-->
+                    <p>
+                        Item Status:
+                        <span v-if="inStock">In Stock</span>
+                        <span v-else>Out of stock</span>
+                    </p>
+
+                    <!--If the item is in stock, we display a message => it will
                 be hidden if inStock is false-->
 
-                <p v-show="inStock">
-                    The item is available in store & online !
-                </p>
+                    <p v-show="inStock">
+                        The item is available in store & online !
+                    </p>
 
-                <!--Display a message according to the quantity in stock-->
-                <p v-if="inventory > 15" >PS14 is waiting for you</p>
-                <p v-else-if="inventory <= 12 && inventory > 0">Few PS14 in stock !</p>
-                <p v-else>Out of stock :(</p>
+                    <!--Display a message according to the quantity in stock-->
+                    <p v-if="inventory > 15">PS14 is waiting for you</p>
+                    <p v-else-if="inventory <= 12 && inventory > 0">Few PS14 in stock !</p>
+                    <p v-else>Out of stock :(</p>
 
-                <p v-if="inventory >0 && onSale">
-                    This item is still on sale
-                </p>
+                    <p v-if="inventory >0 && onSale">
+                        This item is still on sale
+                    </p>
+                    
+                    <!--Using v-for to display all the possible types-->
+                    <h3>See all the PS14 available</h3>
+                    <ul>
+                        <li v-for="category in categories" :key="category"> {{category}}</li>
+                    </ul>
 
-                <!--Using v-for to display all the possible types-->
-                <h3>See all the PS14 available</h3>
-                <ul>
-                    <li v-for="category in categories"> {{category}}</li>
-                </ul>
+                    <!--Display all the pre-built games possible one by one, in a list -->
+                    <h3 :styles="styles">Available games pre-built in</h3>
 
-                <!--Display all the pre-built games possible one by one, in a list -->
-                <h3>Available games pre-built in</h3>
+                    <div v-for="option in options" :key="option.id" @mouseover="updateImage(option.image)" class="color-circle" :style="{ backgroundColor: option.color }">
+                        Available games: {{option.id}} - <span class="gta9">{{option.game}}</span>
+                    </div>
 
-                <div v-for="option in options" :key="option.id">
-                    {{option.id}} - <span class="gta9">{{option.game}}</span>
+                    <h3>Controller color</h3>
+                    <ul>
+                        <li v-for="color in colors" :key="color">{{color}}</li>
+                    </ul>
+                    <div class="cart">
+                        Cart({{ cart }})
+                    </div>
+                    <div class="buttons">
+                        <button class="button" @click="addToCart" :disabled="!inStock" :class="{ 'disabled-btn': !inStock }">Add to Cart</button>
+                        <button class="button" @click="removeFromCart" :disabled="cart <= 0" :class="[cart <= 0 ? 'disavled-btn' : '']">Remove from Cart</button>
+                    </div>
                 </div>
+            </section>
+        </main>
+        <aside class="sidebar">
+            <dl>
+                <dt>
+                    yay
+                </dt>
+                <dd>
+                    lol
+                </dd>
 
-                <h3>Controller color</h3>
-                <ul>
-                    <li v-for="color in colors" :key="color">{{color}}</li>
-                </ul>
+                <dt>
+                    yo
+                </dt>
+                <dd>
+                    hi
+                </dd>
 
-            </div>
-        </section>
+                <dt>
+                    hey
+                </dt>
+                <dd>
+                    sup
+                </dd>
+
+            </dl>
+        </aside>
 
         <!--Inside the main with id="app" so that it can be dynamically changed-->
-        <footer id="footer"></footer>
-    </main>
-    <aside class="sidebar">
-        <dl>
-            <dt>
-                yay
-            </dt>
-            <dd> 
-                lol
-            </dd>
-
-            <dt>
-                yo
-            </dt>
-            <dd>
-                hi
-            </dd>
-
-            <dt>
-                hey
-            </dt>
-            <dd>
-                sup
-            </dd>
-
-        </dl>
-    </aside>
+        <footer id="footer">&copy; <span id="year"></span> - Vue.js Introduction Demo</footer>
+    </div>
+    <!--Link via CDN-->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
     <script src="../JS/app.js"></script>
 
 </body>
