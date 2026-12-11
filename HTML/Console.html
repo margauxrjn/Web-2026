@@ -12,7 +12,7 @@
     <div class="wrapper">
         <header>
             <h1>Game Web Project</h1>
-            <h2>yay</h2>
+            <h2>Margaux Reijnen - Theo Litnhouvong</h2>
         </header>
         <nav class="nav-bar">
             <ul class="nav-list">
@@ -25,16 +25,13 @@
         <main id="app" class="main-content">
 
             <h1>{{ brand + ' ' + product }}</h1>
-            <h2>{{ product }}</h2>
             <section class="card">
                 <div>
-                    <img :src="image" alt="Console" class="img-centre" :class="{ 'out-of-stock-img': !inStock }">
+                    <img :src="image" alt="Console" class="img-centre" :class="{ 'grayed-out-img': !inStock }">
                 </div>
-                <p> {{ p1Content }}</p>
-                <p> {{ description }}</p>
-
                 <p>
-                    {{ product }} {{ description }}.
+                    {{ product }} <br>
+                    {{ description }}.
                     To learn more, visit
                     <a :href="troll" target="_blank" rel="noopener noreferrer">here</a>
                 </p>
@@ -49,7 +46,7 @@
                     </p>
 
                     <!--If the item is in stock, we display a message => it will
-                be hidden if inStock is false-->
+                    be hidden if inStock is false-->
 
                     <p v-show="inStock">
                         The item is available in store & online !
@@ -63,7 +60,7 @@
                     <p v-if="inventory >0 && onSale">
                         This item is still on sale
                     </p>
-                    
+
                     <!--Using v-for to display all the possible types-->
                     <h3>See all the PS14 available</h3>
                     <ul>
@@ -71,22 +68,32 @@
                     </ul>
 
                     <!--Display all the pre-built games possible one by one, in a list -->
-                    <h3 :styles="styles">Available games pre-built in</h3>
+                    <h3 :style="styles">Controller Colors available</h3>
 
-                    <div v-for="option in options" :key="option.id" @mouseover="updateImage(option.image)" class="color-circle" :style="{ backgroundColor: option.color }">
-                        Available games: {{option.id}} - <span class="gta9">{{option.game}}</span>
+                    <div class="options-container">
+                        <div v-for="option in options" :key="option.id" @mouseover="updateImage(option.image)"
+                            class="option-row">
+                            <div class="color-circle" :style="{ backgroundColor: option.color }"></div>
+                            <span>Available controller: {{ option.quandity }} - <span class="gta9">{{ option.game
+                                    }}</span></span>
+                        </div>
                     </div>
 
-                    <h3>Controller color</h3>
-                    <ul>
-                        <li v-for="color in colors" :key="color">{{color}}</li>
-                    </ul>
+                    <div class="game-gallery">
+                        <div v-for="item in games" :key="item.id" class="game-item">
+                            <img :src="item.image" :alt="item.game" class="game-img">
+                            <p>{{ item.game }}</p>
+
+                        </div>
+                    </div>
                     <div class="cart">
                         Cart({{ cart }})
                     </div>
                     <div class="buttons">
-                        <button class="button" @click="addToCart" :disabled="!inStock" :class="{ 'disabled-btn': !inStock }">Add to Cart</button>
-                        <button class="button" @click="removeFromCart" :disabled="cart <= 0" :class="[cart <= 0 ? 'disavled-btn' : '']">Remove from Cart</button>
+                        <button class="button" @click="addToCart" :disabled="!inStock"
+                            :class="{ 'disabled-btn': !inStock }">Add to Cart</button>
+                        <button class="button" @click="removeFromCart" :disabled="cart <= 0"
+                            :class="[cart <= 0 ? 'disabled-btn' : '']">Remove from Cart</button>
                     </div>
                 </div>
             </section>

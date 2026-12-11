@@ -17,7 +17,7 @@ const app = Vue.createApp({
 
             inStock: true,
 
-            inventory: 16,
+            inventory: 0,
 
             onSale: true,
 
@@ -28,15 +28,33 @@ const app = Vue.createApp({
             options: [
                 {
                     id: 1,
-                    game: 'GTA IX', image: '../img/gta9.jpg', quandity: 10, color: 'Black'
+                    game: 'Black controller', image: '../img/bm.jpeg', quantity: 10, color: 'Black'
                 },
                 {
                     id: 2,
-                    game: 'Red Dead Redemption 4', image: '../img/rdr4.jpg', quandity: 5, color: 'White'
+                    game: 'White controller', image: '../img/wm.jpeg', quantity: 5, color: 'White'
                 },
                 {
                     id: 3,
-                    game: "Rocket League - Plane Edition", image: '../img/rocketLeague.jpg', quandity: 3, color: 'Red'
+                    game: "Red controller", image: '../img/rm.jpeg', quantity: 3, color: 'Red'
+                },
+                {
+                    id: 4,
+                    game: "Gray Controller", image: '../img/gm.jpeg', quantity: 0, color: 'Grey'
+                }
+            ],
+            games: [
+                {
+                    id: 1,
+                    game: 'GTA 9', image: '../img/gta9.jpeg', quantity: 98,
+                },
+                {
+                    id: 2,
+                    game: 'Red Dead Redemption 4', image: '../img/rdr4.jpg.jpeg', quantity: 48,
+                },
+                {
+                    id: 3,
+                    game: 'rocket league 2', image: '../img/rocketleague.jpg.jpeg', quantity: 15,
                 }
             ],
             cart: 0,
